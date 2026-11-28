@@ -1,4 +1,11 @@
-// Runtime owner secret STUDIO_ACCESS_KEY must be configured in Cloudflare, never committed.
+// Runtime secrets (configure in Workers & Pages > kix-studio > Settings > Variables and Secrets):
+// STUDIO_ACCESS_KEY, GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY.
+// Never commit API key values to this file.
+// Optional runtime text variables: GROQ_FREE_CONFIRMED, GEMINI_FREE_CONFIRMED,
+// OPENROUTER_FREE_CONFIRMED. Set each to "true" in the dashboard only after
+// confirming its provider account is on an unbilled free plan.
+// Do not declare these confirmations in vars below: dashboard values must
+// survive GitHub deployments without being overwritten by repository defaults.
 {
   "name": "kix-studio",
   "main": "src/worker.js",
@@ -21,6 +28,7 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Preserve dashboard-managed provider flags across Wrangler deployments.
   "keep_vars": true,
   "vars": {
     "FREE_PLAN_CONFIRMED": "true"
