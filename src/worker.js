@@ -1,4 +1,4 @@
-const LIMIT=5000, RESERVE=200;
+const LIMIT=9500, RESERVE=200;
 const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 async function authorized(request,env){if(!env.STUDIO_ACCESS_KEY||env.STUDIO_ACCESS_KEY.length<32)return false;const token=request.headers.get('Authorization')||'';const enc=new TextEncoder();const a=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(token))),b=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('Bearer '+env.STUDIO_ACCESS_KEY)));let diff=0;for(let i=0;i<a.length;i++)diff|=a[i]^b[i];return diff===0}
 export default {async fetch(request,env){const u=new URL(request.url);if(u.pathname==='/api/health'&&request.method==='GET'){let database=false,schema=false;try{if(env.DB){await env.DB.prepare('SELECT 1 AS ok').first();database=true;schema=!!(await env.DB.prepare('SELECT version FROM studio_schema WHERE version=1').first())}}catch{}return json({version:'asset-vision-v10',database,schema,aiBinding:!!env.AI,aiEnabled:!!(database&&schema&&env.AI&&env.STUDIO_ACCESS_KEY?.length>=32&&env.FREE_PLAN_CONFIRMED==='true')})}
