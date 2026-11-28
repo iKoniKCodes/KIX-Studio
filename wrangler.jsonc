@@ -11,5 +11,14 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kix-studio-db",
+      "database_id": "e2d53e52-27c8-461c-b632-8396ed22f919",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "keep_vars": true
 }
