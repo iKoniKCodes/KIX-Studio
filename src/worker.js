@@ -1,0 +1,1 @@
+export default {async fetch(request,env){const u=new URL(request.url);if(u.pathname.startsWith('/api/')){return Response.json({error:'Hosted AI is disabled until authenticated free-plan quota enforcement is configured.'},{status:503});}return env.ASSETS.fetch(request);}};
