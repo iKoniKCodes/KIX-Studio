@@ -1,3 +1,4 @@
+// Runtime owner secret STUDIO_ACCESS_KEY must be configured in Cloudflare, never committed.
 {
   "name": "kix-studio",
   "main": "src/worker.js",
