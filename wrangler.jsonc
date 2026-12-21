@@ -32,6 +32,8 @@
   "keep_vars": true,
   "vars": {
     "FREE_PLAN_CONFIRMED": "true",
+    // Temporary owner-authorized open access; set false to restore authentication.
+    "STUDIO_TEMP_OPEN": "true",
     "GEMINI_FREE_CONFIRMED": "true"
   }
 }
