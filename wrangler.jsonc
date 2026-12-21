@@ -17,6 +17,8 @@
   "ai": {
     "binding": "AI"
   },
+  "r2_buckets": [{"binding":"MEDIA","bucket_name":"kix-studio-media"}],
+  "triggers": {"crons":["*/1 * * * *"]},
   "observability": {
     "enabled": true
   },
