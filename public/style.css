@@ -97,3 +97,5 @@ html{scrollbar-gutter:stable}#view{min-width:0}#nav{min-width:0}#nav button{tran
 #siGallery img,#siGallery video{max-height:160px}
 #mediaCards .media-quick>button,#mediaCards .media-more summary{font-size:11px;padding:8px 5px}
 }
+
+#mediaCards .media-load-more{grid-column:1/-1;min-height:44px;width:100%;margin:6px 0}#mediaCards .media-retry{width:100%;min-height:44px;font-size:12px}#mediaCards .media-card>img{background:#17181b}
